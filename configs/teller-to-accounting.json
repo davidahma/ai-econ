@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case_id": "teller-to-accounting",
+  "quarters": 4,
+  "starting_cohort": {
+    "with_qualifying_credential": 30,
+    "without_qualifying_credential": 70
+  },
+  "accounting_openings_per_quarter": 12,
+  "quarterly_other_placement_probability": 0.12,
+  "quarterly_accounting_placement_probability_if_eligible": 0.30,
+  "accounting_annual_wage_usd": 60000,
+  "other_annual_wage_usd": 45000,
+  "eligible_cohorts": {
+    "existing_requirements": ["with_qualifying_credential"],
+    "skills_based_entry": ["with_qualifying_credential", "without_qualifying_credential"]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "model_version": "0.1.0",
+  "vintage": "2026-q4",
+  "evidence_as_of": "2026-11-28",
+  "seed": 20261128,
+  "runs": 20000,
+  "grid_runs": 8000,
+  "calibration_settings": {
+    "fixed_absorption_curvature": 3.2
+  },
+  "time": {
+    "start": "2026-Q4",
+    "end": "2031-Q4",
+    "calibration": "2030-Q1"
+  },
+  "reference": {
+    "frontier_task_share": 0.145,
+    "adoption_share": 0.11,
+    "unemployment_pct": 4.1,
+    "calibration_unemployment_pct": 3.8,
+    "cognitive_employment_share": 0.55,
+    "labor_force_m": 171,
+    "assistance_output_coefficient": 25,
+    "automation_frontier_knots": [0.1, 0.2, 0.3, 0.5, 0.7],
+    "automation_shares": [0.45, 0.5, 0.75, 0.9, 0.93]
+  },
+  "anchors": {
+    "modest": {
+      "frontier": 0.2,
+      "adoption": 0.2,
+      "automated_fraction": 0.5,
+      "gdp_uplift_pct": 1.6,
+      "unemployment_increment_pp": 0.1,
+      "cognitive_employment_change_pct": -0.5
+    },
+    "substantial": {
+      "frontier": 0.3,
+      "adoption": 0.4,
+      "automated_fraction": 0.75,
+      "gdp_uplift_pct": 8.3,
+      "unemployment_increment_pp": 0.8,
+      "cognitive_employment_change_pct": -3.9
+    },
+    "extreme": {
+      "frontier": 0.5,
+      "adoption": 0.6,
+      "automated_fraction": 0.9,
+      "gdp_uplift_pct": 32.4,
+      "unemployment_increment_pp": 8.1,
+      "cognitive_employment_change_pct": -21.5
+    }
+  },
+  "priors": {
+    "regime_weights": {"plateau": 0.2, "trend": 0.5, "breakthrough": 0.3},
+    "frontier_end": {"plateau": [0.18, 0.24], "trend": [0.28, 0.38], "breakthrough": [0.5, 0.62]},
+    "breakthrough_speed_years": 0.75,
+    "adoption_speed_median": 0.42,
+    "adoption_speed_log_sigma": 0.45,
+    "adoption_feedback": [0, 1],
+    "rollout_lag_years": [0.25, 2],
+    "adoption_ceiling": [0.6, 0.9],
+    "adoption_backlash_multiplier": [0.85, 1],
+    "automation_fraction_noise": [-0.05, 0.05],
+    "displacement_multiplier": [0.75, 1.25],
+    "adjustment_multiplier": [0.75, 1.25],
+    "exit_fraction": [0, 0.3],
+    "exposed_cognitive_share": [0.25, 0.45],
+    "separations_per_quarter": [0.07, 0.11],
+    "foregone_hiring_capacity_share": [0.4, 0.7],
+    "entry_hiring_share": [0.25, 0.4],
+    "entry_hiring_cut_weight": [1.5, 3]
+  },
+  "experiments": {
+    "breakthrough_dates": {"early": "2027-Q2", "late": "2028-Q4"},
+    "adoption_feedback": [0, 0.5],
+    "rollout_lag_years": [2, 1.125],
+    "conservative_output_scale": 0.5
+  },
+  "stress_tests": {
+    "investment_bust": {
+      "start": "2027-Q4",
+      "peak_unemployment_pp": 1.5,
+      "ramp_years": 0.75,
+      "half_life_years": 1.5,
+      "activity_threshold_pp": 0.5,
+      "rehiring_multiplier": 0.5,
+      "adoption_multiplier": 1.3,
+      "gdp_loss_per_unemployment_point": 2
+    },
+    "systems_disruption": {
+      "start": "2028-Q3",
+      "unemployment_pp": 1.4,
+      "unemployment_years": 1.5,
+      "gdp_loss_pct": 3.5,
+      "gdp_loss_years": 1,
+      "adoption_multiplier": 0.85,
+      "gdp_loss_per_unemployment_point": 2
+    }
+  }
+}

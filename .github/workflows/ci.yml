@@ -1,0 +1,36 @@
+name: Validate ai-econ
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Install locked project
+        run: |
+          printf '%s\n' 'uv==0.13.13 --hash=sha256:282acd989aab172885143c209d8ecf3b5cce1d38a8756f243567853039f26dde' |
+            python -m pip install --require-hashes --only-binary=:all: --requirement /dev/stdin
+          uv sync --locked
+      - name: Check source and replay the published study offline
+        run: |
+          uv run --offline --no-sync ruff check .
+          uv run --offline --no-sync pytest -q
+          uv run --offline --no-sync ai-econ verify --config configs/2026-q4.json --mobility-config configs/teller-to-accounting.json --evidence data/evidence-2026-q4.json --study releases/2026-q4/study.json --report releases/2026-q4/report.md
